@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block title %}About - BlogHub{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="about-container">
+        <h1>About BlogHub</h1>
+        
+        <section class="about-section">
+            <h2>🎯 Our Mission</h2>
+            <p>BlogHub is a modern blogging platform designed to help writers share their stories, thoughts, and expertise with the world. We believe everyone has a story to tell, and we're here to make that process simple and enjoyable.</p>
+        </section>
+
+        <section class="about-section">
+            <h2>✨ Features</h2>
+            <ul class="features-list">
+                <li>📝 Easy-to-use post creation and editing</li>
+                <li>🗂️ Organize posts by categories</li>
+                <li>💬 Engage with readers through comments</li>
+                <li>📰 Stay updated with trending tech news</li>
+                <li>📱 Fully responsive design for all devices</li>
+                <li>🔒 Secure user authentication</li>
+            </ul>
+        </section>
+
+        <section class="about-section">
+            <h2>🛠️ Technology Stack</h2>
+            <p>This project is built with:</p>
+            <ul class="tech-list">
+                <li><strong>Backend:</strong> Flask (Python), MySQL</li>
+                <li><strong>Frontend:</strong> HTML5, CSS3, JavaScript</li>
+                <li><strong>Templating:</strong> Jinja2</li>
+                <li><strong>API Integration:</strong> NewsAPI for trending articles</li>
+            </ul>
+        </section>
+
+        <section class="about-section">
+            <h2>📚 Project Purpose</h2>
+            <p>BlogHub was created as a portfolio project to demonstrate full-stack web development skills, including:</p>
+            <ul class="skills-list">
+                <li>Database design and management</li>
+                <li>User authentication and session management</li>
+                <li>CRUD operations (Create, Read, Update, Delete)</li>
+                <li>Responsive web design</li>
+                <li>API integration</li>
+                <li>Form validation and security</li>
+            </ul>
+        </section>
+
+        <section class="about-section">
+            <h2>🚀 Get Started</h2>
+            <p>Ready to share your stories? <a href="{{ url_for('register') }}">Create an account</a> and start writing today!</p>
+        </section>
+    </div>
+</div>
+{% endblock %}

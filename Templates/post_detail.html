@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}{{ post.title }} - BlogHub{% endblock %}
+
+{% block content %}
+<div class="container">
+    <article class="post-detail">
+        <!-- Post Header -->
+        <header class="post-detail-header">
+            <div class="post-meta">
+                <span class="post-category-badge">{{ post.category_name or 'Uncategorized' }}</span>
+                <span class="post-date">{{ post.created_at|format_date }}</span>
+            </div>
+            <h1 class="post-detail-title">{{ post.title }}</h1>
+            <div class="post-author-info">
+                <span class="author">By <strong>{{ post.username }}</strong></span>
+                {% if post.updated_at != post.created_at %}
+                    <span class="updated">• Updated {{ post.updated_at|format_date }}</span>
+                {% endif %}
+            </div>
+        </header>
+
+        <!-- Post Content -->
+        <div class="post-detail-content">
+            {{ post.content|replace('\n', '<br>')|safe }}
+        </div>
+
+        <!-- Post Actions (if owner) -->
+        {% if session.user_id == post.user_id %}
+            <div class="post-actions">
+                <a href="{{ url_for('edit_post', post_id=post.id) }}" class="btn-secondary">✏️ Edit Post</a>
+                <form method="POST" action="{{ url_for('delete_post', post_id=post.id) }}" style="display: inline;" onsubmit="return confirmDelete()">
+                    <button type="submit" class="btn-danger">🗑️ Delete Post</button>
+                </form>
+            </div>
+        {% endif %}
+
+        <!-- Comments Section -->
+        <section class="comments-section">
+            <h3>💬 Comments ({{ comments|length }})</h3>
+
+            <!-- Add Comment Form -->
+            {% if session.user_id %}
+                <form method="POST" action="{{ url_for('post_detail', post_id=post.id) }}" class="comment-form">
+                    <div class="form-group">
+                        <textarea name="comment" class="form-control" rows="3" placeholder="Share your thoughts..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Post Comment</button>
+                </form>
+            {% else %}
+                <div class="comment-login-prompt">
+                    <p>Please <a href="{{ url_for('login') }}">login</a> to leave a comment.</p>
+                </div>
+            {% endif %}
+
+            <!-- Comments List -->
+            <div class="comments-list">
+                {% if comments %}
+                    {% for comment in comments %}
+                        <div class="comment">
+                            <div class="comment-header">
+                                <strong>{{ comment.username }}</strong>
+                                <span class="comment-date">{{ comment.created_at|format_date }}</span>
+                            </div>
+                            <p class="comment-content">{{ comment.content }}</p>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <p class="no-comments">No comments yet. Be the first to comment!</p>
+                {% endif %}
+            </div>
+        </section>
+
+        <!-- Back Button -->
+        <div class="back-link">
+            <a href="{{ url_for('index') }}">← Back to all posts</a>
+        </div>
+    </article>
+</div>
+{% endblock %}

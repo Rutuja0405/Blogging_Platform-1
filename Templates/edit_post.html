@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Post - BlogHub{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="post-form-container">
+        <h2>✏️ Edit Your Post</h2>
+        <p class="subtitle">Update your content and make it even better</p>
+
+        <form method="POST" action="{{ url_for('edit_post', post_id=post.id) }}" class="post-form">
+            <div class="form-group">
+                <label for="title">Post Title</label>
+                <input type="text" id="title" name="title" class="form-control" value="{{ post.title }}" required autofocus>
+            </div>
+
+            <div class="form-group">
+                <label for="category_id">Category</label>
+                <select id="category_id" name="category_id" class="form-control">
+                    <option value="">Select a category (optional)</option>
+                    {% for category in categories %}
+                        <option value="{{ category.id }}" {% if post.category_id == category.id %}selected{% endif %}>
+                            {{ category.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="content">Content</label>
+                <textarea id="content" name="content" class="form-control" rows="15" required>{{ post.content }}</textarea>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn-primary">Update Post</button>
+                <a href="{{ url_for('post_detail', post_id=post.id) }}" class="btn-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
