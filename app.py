@@ -4,6 +4,9 @@ from db_connection import init_db
 from models import User, Post, Comment, Category
 from utils import fetch_trending_news, format_date, truncate_text
 import math
+import os
+print("🔍 API_KEY from environment:", os.getenv("API_KEY"))
+
 
 app = Flask(__name__)
 app.config.from_object(Config)

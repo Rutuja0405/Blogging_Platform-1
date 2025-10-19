@@ -12,7 +12,7 @@ class Config:
     POSTS_PER_PAGE = 6
     
     # External API Configuration (NewsAPI)
-    NEWS_API_KEY = 'your-newsapi-key-here'  # Get from https://newsapi.org
+    NEWS_API_KEY = '1de3a3b528004675ba3ee76e2dd10eb8'  # Get from https://newsapi.org
     NEWS_API_URL = 'https://newsapi.org/v2/top-headlines'
     
     # Upload folder (if you add image upload later)
